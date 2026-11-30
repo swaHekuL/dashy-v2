@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 // Night clock test page: black screen, one dim red time readout. Red keeps the room dark
 // (and keeps night vision). The panel backlight can't be dimmed, so keep everything else black.
 const COLOR = '#7a0f0f';
-const DATE_COLOR = '#4a0a0a';
+const DATE_COLOR = '#6a0d0d';
 
 export default function Night() {
   const [now, setNow] = useState(null);
@@ -31,7 +31,7 @@ export default function Night() {
       <div style={{ color: COLOR, fontSize: 200, fontWeight: 700, lineHeight: 1 }}>
         {time}<span style={{ fontSize: 48, marginLeft: 16 }}>{ampm}</span>
       </div>
-      <div style={{ color: DATE_COLOR, fontSize: 36, marginTop: 24 }}>{date}</div>
+      <div style={{ color: DATE_COLOR, fontSize: 64, fontWeight: 700, marginTop: 20 }}>{date}</div>
     </div>
   );
 }
