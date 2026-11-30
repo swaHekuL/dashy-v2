@@ -31,10 +31,14 @@ function writeMode(mode) {
 }
 
 // Turn the HDMI signal off or on. Best effort: this only works on the Pi, which has an X display.
+// `xset dpms force ...` also ENABLES DPMS, whose idle timeout (10 min) then blanks the screen on
+// its own. The kiosk runs with DPMS disabled, so switch it back off after waking the screen.
 function setScreenPower(on) {
-  execFile('xset', ['dpms', 'force', on ? 'on' : 'off'], {
+  const xset = (args, next) => execFile('xset', args, {
     timeout: 2000, env: { ...process.env, DISPLAY: ':0' },
-  }, () => {});
+  }, () => next?.());
+  if (on) xset(['dpms', 'force', 'on'], () => xset(['-dpms']));
+  else xset(['+dpms'], () => xset(['dpms', 'force', 'off']));
 }
 
 export default function handler(req, res) {
