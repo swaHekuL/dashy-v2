@@ -40,6 +40,8 @@ A **StatusBar** at the bottom highlights the active segment (WEATHER / CALENDAR 
 - **Never** restart with `pkill -f "node.*next"` over ssh: the pattern matches the ssh shell's own command line, so the shell kills itself before `npm start` runs. That was why old deploys needed a reboot. The script uses `pkill -f "^next-server"` instead.
 - Boot: tty1 autologin runs `.profile`, which starts `npm start` then `startx` (kiosk Chromium via `.xinitrc`). The deploy script does not touch this.
 - The kiosk Chromium has no address bar. To show another page: `DISPLAY=:0 chromium --kiosk http://localhost:3000/<page>` opens a second window (bring it forward with `xdotool windowraise`).
+- The deploy script reloads with Ctrl+R. Never send F5 / Shift+F5 to the dashboard: the app treats them as the remote's camera toggle. After editing `deploy-pi.sh` itself, deploy twice (the running copy of a script is the old one).
+- **Display modes** (for a smart home app): `/api/display-mode` on the Pi, LAN only. `POST {"mode":"normal"|"clock"|"off"}` or `GET ?mode=clock`; plain GET reads it. `clock` = dim red night clock (`screens/NightClock.jsx`, preview at `/night`), `off` = HDMI signal off (panel backlight goes dark). Saved in `data/display-mode.json`, polled by the dashboard every 5 s. The Pi is currently left in `clock`. Note `xset dpms force ...` turns DPMS (10 min idle blank) on; the API switches it back off after waking the screen. The kiosk is meant to run with DPMS disabled.
 - Logs: `~/dashy.log` on Pi
 
 ### Claude Notify Hook

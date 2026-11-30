@@ -28,5 +28,9 @@ for _ in $(seq 1 30); do
   sleep 1
 done
 curl -sf -o /dev/null http://localhost:3000/ || { echo "server did not come back" >&2; exit 1; }
-DISPLAY=:0 xdotool search --name 'localhost:3000 - Chromium' key F5 2>/dev/null || true
+# Ctrl+R, not F5: the dashboard treats F5 / Shift+F5 as the remote's camera toggle.
+W=$(DISPLAY=:0 xdotool search --name 'localhost:3000 - Chromium' 2>/dev/null | head -1 || true)
+if [ -n "$W" ]; then
+  DISPLAY=:0 xdotool windowfocus --sync "$W" && sleep 1 && DISPLAY=:0 xdotool key --clearmodifiers ctrl+r || true
+fi
 echo "deployed $(git rev-parse --short HEAD)"
