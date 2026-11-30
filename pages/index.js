@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Clock from '../screens/Clock';
+import NightClock from '../screens/NightClock';
 import Calendar from '../screens/Calendar';
 import News from '../screens/News';
 import SteamSales from '../screens/SteamSales';
@@ -249,6 +250,22 @@ export default function Home() {
     return () => window.removeEventListener('keydown', handleKey);
   }, [resetInactivityTimer, startRotation, showCamera, cycleRange, panelIndex]);
 
+  // Display mode set from outside (smart home app): normal | clock | off, see /api/display-mode.
+  const [displayMode, setDisplayMode] = useState('normal');
+  useEffect(() => {
+    const poll = async () => {
+      try {
+        const res = await fetch('/api/display-mode');
+        if (!res.ok) return;
+        const json = await res.json();
+        setDisplayMode(json.mode);
+      } catch {}
+    };
+    poll();
+    const id = setInterval(poll, 5000);
+    return () => clearInterval(id);
+  }, []);
+
   const current = PANELS[panelIndex];
   const needsYou = (data.ops?.sessions ?? []).filter(s => s.state === 'blocked' || s.state === 'failed').length;
   const withRange = (panel, d) => {
@@ -288,6 +305,8 @@ export default function Home() {
         )}
       </div>
       <StatusBar currentPanel={showCamera ? 'camera' : current} />
+      {displayMode === 'clock' && <NightClock />}
+      {displayMode === 'off' && <div style={{ position: 'fixed', inset: 0, zIndex: 100, background: '#000' }} />}
       <DebugOverlay getState={() => ({
         panel: showCamera ? 'camera' : current, panelIndex, panelCount: PANELS.length,
         rotating: rotationRef.current != null, camera: showCamera, data,
