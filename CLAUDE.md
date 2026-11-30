@@ -37,7 +37,7 @@ A **StatusBar** at the bottom highlights the active segment (WEATHER / CALENDAR 
 - Deploy (no Pi reboot needed): push to GitHub, then run the script that lives in the repo:
   `ssh -i ~/.ssh/id_ed25519_dashy swahekul@192.168.68.62 'bash ~/dashy-v2/scripts/deploy-pi.sh'`
   (On the agent server the key is `~/.ssh/dashy_pi`.) It pulls, builds, restarts the server and reloads the kiosk browser.
-- **Never** restart with `pkill -f "node.*next"` over ssh: the pattern matches the ssh shell's own command line, so the shell kills itself before `npm start` runs. That was why old deploys needed a reboot. The script uses `pkill -x next-server` instead.
+- **Never** restart with `pkill -f "node.*next"` over ssh: the pattern matches the ssh shell's own command line, so the shell kills itself before `npm start` runs. That was why old deploys needed a reboot. The script uses `pkill -f "^next-server"` instead.
 - Boot: tty1 autologin runs `.profile`, which starts `npm start` then `startx` (kiosk Chromium via `.xinitrc`). The deploy script does not touch this.
 - The kiosk Chromium has no address bar. To show another page: `DISPLAY=:0 chromium --kiosk http://localhost:3000/<page>` opens a second window (bring it forward with `xdotool windowraise`).
 - Logs: `~/dashy.log` on Pi
