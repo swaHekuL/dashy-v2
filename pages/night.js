@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react';
 // Night clock test page: black screen, one dim red time readout. Red keeps the room dark
 // (and keeps night vision). The panel backlight can't be dimmed, so keep everything else black.
 const COLOR = '#7a0f0f';
-const DATE_COLOR = '#9a1313';
 
 export default function Night() {
   const [now, setNow] = useState(null);
@@ -21,7 +20,7 @@ export default function Night() {
   const ampm = now ? (now.getHours() < 12 ? 'AM' : 'PM') : '';
   const date = now
     ? now.toLocaleDateString('en-US', { weekday: 'long' }) + ' ' +
-      now.toLocaleDateString('en-US', { month: 'numeric', day: 'numeric', year: 'numeric' })
+      now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
     : '';
 
   return (
@@ -32,7 +31,10 @@ export default function Night() {
       <div style={{ color: COLOR, fontSize: 200, fontWeight: 700, lineHeight: 1 }}>
         {time}<span style={{ fontSize: 48, marginLeft: 16 }}>{ampm}</span>
       </div>
-      <div style={{ color: DATE_COLOR, fontSize: 76, fontWeight: 700, marginTop: 20, whiteSpace: 'nowrap' }}>{date}</div>
+      <div style={{
+        color: COLOR, fontSize: 96, fontWeight: 700, marginTop: 20, whiteSpace: 'nowrap',
+        WebkitTextStroke: `2px ${COLOR}`, // thickens the glyphs so they read from across the room
+      }}>{date}</div>
     </div>
   );
 }
