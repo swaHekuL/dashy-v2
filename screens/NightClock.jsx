@@ -19,7 +19,7 @@ export default function NightClock() {
     : '';
   const ampm = now ? (now.getHours() < 12 ? 'AM' : 'PM') : '';
   const date = now
-    ? now.toLocaleDateString('en-US', { weekday: 'long' }) + ' ' +
+    ? now.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' +
       now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
     : '';
 
